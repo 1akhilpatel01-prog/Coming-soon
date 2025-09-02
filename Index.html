@@ -1,0 +1,96 @@
+# Coming-soon
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coming Soon</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      animation: bgAnim 6s infinite alternate;
+    }
+
+    @keyframes bgAnim {
+      0% { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+      100% { background: linear-gradient(135deg, #00c6ff, #0072ff); }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .countdown {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .btn {
+      background: white;
+      color: #ee0979;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #ff6a00;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 Website Launching Soon</h1>
+  <p class="countdown" id="countdown">Loading...</p>
+  <a href="https://instagram.com/YOUR_USERNAME" class="btn">Follow Us</a>
+
+  <script>
+    // Countdown Timer
+    const countdown = document.getElementById('countdown');
+    const launchDate = new Date("2025-12-31T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance < 0) {
+        countdown.innerHTML = "🎉 We are LIVE!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
